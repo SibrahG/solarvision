@@ -166,77 +166,11 @@ print(correlation)
 
 
 # ==========================================
-# 6. HISTOGRAMS
-# ==========================================
-
-# Each histogram shows how frequently values
-# fall within different ranges.
-
-histogram_settings = [
-    {
-        "column": "IRRADIATION",
-        "title": "Sunlight Levels Recorded",
-        "xlabel": "Amount of Sunlight"
-    },
-
-    {
-        "column": "MODULE_TEMPERATURE",
-        "title": "Solar Panel Temperature Distribution",
-        "xlabel": "Panel Temperature (°C)"
-    },
-
-    {
-        "column": "AMBIENT_TEMPERATURE",
-        "title": "Outside Temperature Distribution",
-        "xlabel": "Outside Temperature (°C)"
-    },
-
-    {
-        "column": "AC_POWER",
-        "title": "Electricity Generation Distribution",
-        "xlabel": "Electricity Generated (Watts)"
-    },
-
-    {
-        "column": "DC_POWER",
-        "title": "Solar Panel Power Distribution",
-        "xlabel": "Solar Panel Power (Watts)"
-    }
-]
-
-for graph in histogram_settings:
-
-    plt.figure(figsize=(9, 5))
-
-    plt.hist(
-        data[graph["column"]],
-        bins=30,
-        edgecolor="black",
-        alpha=0.7
-    )
-
-    plt.title(graph["title"])
-    plt.xlabel(graph["xlabel"])
-    plt.ylabel("Number of Readings")
-
-    plt.grid(axis="y", alpha=0.3)
-
-    plt.tight_layout()
-
-    filename = graph["column"].lower() + "_histogram.png"
-
-    plt.savefig(os.path.join(GRAPH_DIR, filename))
-
-    plt.show()
-    plt.close()
-
-
-# ==========================================
-# 7. FINAL MESSAGE
+# 6. FINAL MESSAGE
 # ==========================================
 
 print("\n======================================")
 print("SOLAR DATA ANALYSIS COMPLETED!")
-print("Total graphs generated: 9")
+print("Total graphs generated: 4")
 print("All graphs saved in the graphs folder.")
 print("======================================")
